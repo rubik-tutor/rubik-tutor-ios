@@ -58,10 +58,31 @@ jobs:
           cd build/Build/Products/Debug-iphonesimulator
           ditto -c -k --keepParent RubikTutor.app "$GITHUB_WORKSPACE/RubikTutor-simulator.zip"
 
+      - name: Screenshots (the real app on the simulator, light and dark)
+        run: |
+          udid="${{ steps.sim.outputs.udid }}"
+          app=build/Build/Products/Debug-iphonesimulator/RubikTutor.app
+          xcrun simctl boot "$udid" 2>/dev/null || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" "$app"
+          mkdir -p screenshots
+          for mode in light dark; do
+            xcrun simctl ui "$udid" appearance "$mode"
+            xcrun simctl terminate "$udid" io.github.rubik-tutor.ios 2>/dev/null || true
+            xcrun simctl launch "$udid" io.github.rubik-tutor.ios
+            sleep 20
+            xcrun simctl io "$udid" screenshot "screenshots/app-$mode.png"
+          done
+
       - uses: actions/upload-artifact@v4
         with:
           name: RubikTutor-simulator
           path: RubikTutor-simulator.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
 
       - uses: actions/upload-artifact@v4
         if: failure()

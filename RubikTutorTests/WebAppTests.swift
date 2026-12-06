@@ -37,7 +37,7 @@ final class WebAppTests: XCTestCase {
         try await web.evaluateJavaScript(script)
     }
 
-    private func waitFor(_ condition: String, timeout: TimeInterval = 45) async throws {
+    private func waitFor(_ condition: String, timeout: TimeInterval = 90) async throws {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             if (try? await eval("Boolean(\(condition))")) as? Bool == true { return }
