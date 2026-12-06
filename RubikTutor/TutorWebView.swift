@@ -1,3 +1,4 @@
+import RubikTutorCore
 import SwiftUI
 import WebKit
 
@@ -74,6 +75,13 @@ struct TutorWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ web: WKWebView, context: Context) {}
+}
+
+extension SiteResolver {
+    /// The site bundled with the app (the `Site` folder reference in project.yml).
+    static var bundled: SiteResolver {
+        SiteResolver(root: Bundle.main.url(forResource: "Site", withExtension: nil)!)
+    }
 }
 
 /// NativeBridge.js, read from the app bundle.

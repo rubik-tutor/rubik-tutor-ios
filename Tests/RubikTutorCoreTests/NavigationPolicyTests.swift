@@ -1,5 +1,5 @@
 import XCTest
-@testable import RubikTutor
+import RubikTutorCore
 
 /// The web view shows our bundled site only; links to the web open in Safari.
 final class NavigationPolicyTests: XCTestCase {

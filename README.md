@@ -43,19 +43,28 @@ và mẫu `[bật, tắt, bật, …]` thành một chuỗi cú gõ.
 
 ## Cấu trúc
 
+Mã chia làm hai tầng. **`RubikTutorCore`** là một Swift package chứa logic thuần, không dùng
+UIKit hay WebKit: ánh xạ URL, mẫu rung, quy tắc điều hướng. Nó build và test được ở mọi nơi có
+Swift, kể cả Linux. **App** (`RubikTutor/`) là tầng mỏng nói chuyện với WebKit và UIKit, và
+dùng `RubikTutorCore` như một dependency.
+
 ```
+Package.swift                Swift package RubikTutorCore
+Sources/RubikTutorCore/
+  SiteResolver.swift         URL rubik://app/... -> tệp trong Site
+  HapticPattern.swift        mẫu rung -> cú gõ Taptic Engine
+  NavigationPolicy.swift     ở lại trong app hay mở Safari
+Tests/RubikTutorCoreTests/   unit test (XCTest), chạy cả trên Linux
 project.yml                  XcodeGen: nguồn sự thật của dự án Xcode (.xcodeproj được sinh ra)
 RubikTutor/
   RubikTutorApp.swift        @main: cửa sổ SwiftUI, phiên âm thanh
   TutorWebView.swift         WKWebView + cấu hình + điều hướng
-  SiteResolver.swift         URL rubik://app/... -> tệp trong Site (thuần, có test)
   BundleSchemeHandler.swift  "máy chủ web" nội bộ dùng SiteResolver
-  NavigationPolicy.swift     ở lại trong app hay mở Safari (thuần, có test)
-  Haptics.swift              mẫu rung -> cú gõ Taptic Engine (thuần, có test)
+  Haptics.swift              phát chuỗi cú gõ trên Taptic Engine
   NativeBridge.js            chèn vào trang: navigator.vibrate, tắt zoom
   Site/                      trang web đã build (scripts/update-site.sh), SOURCE.txt ghi commit
   Assets.xcassets            biểu tượng, màu nền Paper (sáng/tối như --paper của trang)
-RubikTutorTests/             XCTest: unit test + test đầu-cuối trong WKWebView thật
+RubikTutorTests/             XCTest đầu-cuối trong WKWebView thật (cần simulator)
 scripts/update-site.sh       lấy trang web mới nhất từ repo web
 scripts/make-icon.py         vẽ biểu tượng app
 ```
@@ -92,12 +101,25 @@ thư viện chuẩn), chép kết quả vào `RubikTutor/Site`, và ghi commit n
 
 ## Test
 
+Logic thuần, chạy trên bất kỳ máy nào có Swift 5.9 trở lên (macOS hoặc Linux):
+
+```bash
+swift test
+```
+
+Trên Linux không có Xcode, chỉ cần [toolchain Swift cho Linux](https://www.swift.org/install/linux/):
+giải nén rồi thêm `usr/bin` vào `PATH`. CI chạy `swift test` cả trên Linux lẫn macOS. Trên macOS
+một số đoạn mã khác: chẳng hạn giá trị boolean từ JavaScript được nhận ra qua CoreFoundation,
+thư viện vốn không có trên Linux.
+
+Test đầu-cuối của app, cần Mac có Xcode và simulator:
+
 ```bash
 xcodebuild test -project RubikTutor.xcodeproj -scheme RubikTutor \
   -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
-- **Unit:** `SiteResolverTests` (ánh xạ URL, chặn `..`, Content-Type),
+- **Unit** (`swift test`): `SiteResolverTests` (ánh xạ URL, chặn `..`, Content-Type),
   `HapticPatternTests`, `NavigationPolicyTests`.
 - **Đầu-cuối** (`WebAppTests`): nạp trang đóng gói qua `rubik://app` trong một `WKWebView` cấu
   hình y như app, rồi kiểm tra khối 3D hiện ra mà không có lỗi script, bộ giải trả lời từ một

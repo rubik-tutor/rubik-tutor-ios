@@ -1,4 +1,5 @@
 import Foundation
+import RubikTutorCore
 import WebKit
 
 /// Serves `rubik://app/…` from the site bundled in the app (see SiteResolver for why a

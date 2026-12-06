@@ -1,3 +1,4 @@
+import RubikTutorCore
 import WebKit
 import XCTest
 @testable import RubikTutor

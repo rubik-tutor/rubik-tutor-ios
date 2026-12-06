@@ -10,26 +10,25 @@ import Foundation
 ///
 /// This type is pure (no WebKit), so the security rules are unit-tested:
 /// only our origin, and never a path outside the site folder.
-struct SiteResolver {
-    static let scheme = "rubik"
-    static let host = "app"
-    static let startURL = URL(string: "\(scheme)://\(host)/index.html")!
+public struct SiteResolver {
+    public static let scheme = "rubik"
+    public static let host = "app"
+    public static let startURL = URL(string: "\(scheme)://\(host)/index.html")!
 
-    enum Failure: Error, Equatable {
+    public enum Failure: Error, Equatable {
         case wrongOrigin   // another scheme or host
         case outsideRoot   // "..": an attempt to read outside the site folder
         case notFound      // no such file (or a folder)
     }
 
     /// The folder holding index.html and static/.
-    let root: URL
+    public let root: URL
 
-    /// The site bundled with the app (the `Site` folder reference in project.yml).
-    static var bundled: SiteResolver {
-        SiteResolver(root: Bundle.main.url(forResource: "Site", withExtension: nil)!)
+    public init(root: URL) {
+        self.root = root
     }
 
-    func fileURL(for url: URL) throws -> URL {
+    public func fileURL(for url: URL) throws -> URL {
         guard url.scheme?.lowercased() == Self.scheme, url.host?.lowercased() == Self.host else {
             throw Failure.wrongOrigin
         }
@@ -51,7 +50,7 @@ struct SiteResolver {
 
     /// The Content-Type header for a file extension. Text gets an explicit UTF-8
     /// charset: the site is in Vietnamese.
-    static func contentType(forExtension ext: String) -> String {
+    public static func contentType(forExtension ext: String) -> String {
         switch ext.lowercased() {
         case "html", "htm": return "text/html; charset=utf-8"
         case "js", "mjs": return "text/javascript; charset=utf-8"

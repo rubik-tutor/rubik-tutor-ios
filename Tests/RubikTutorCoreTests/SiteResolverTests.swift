@@ -1,5 +1,5 @@
 import XCTest
-@testable import RubikTutor
+import RubikTutorCore
 
 /// The app serves its bundled web site at rubik://app/… — these tests pin down which
 /// URL maps to which file, and that nothing outside the site folder can be read.

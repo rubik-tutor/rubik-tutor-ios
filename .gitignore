@@ -7,3 +7,7 @@ DerivedData/
 *.xcresult
 xcuserdata/
 .DS_Store
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved

@@ -15,6 +15,12 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""   # set your Apple team here (or in Xcode) to run on a device
 
+packages:
+  # The pure logic (Package.swift at the repo root): URL mapping, haptic patterns,
+  # navigation rules. Testable anywhere with `swift test`, Linux included.
+  RubikTutorCore:
+    path: .
+
 targets:
   RubikTutor:
     type: application
@@ -29,6 +35,8 @@ targets:
       - path: RubikTutor/Site
         type: folder
         buildPhase: resources
+    dependencies:
+      - package: RubikTutorCore
     info:
       path: RubikTutor/Info.plist
       properties:

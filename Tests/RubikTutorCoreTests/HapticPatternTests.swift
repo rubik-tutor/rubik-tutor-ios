@@ -1,5 +1,5 @@
 import XCTest
-@testable import RubikTutor
+import RubikTutorCore
 
 /// navigator.vibrate(pattern) -> Taptic Engine pulses.
 /// The web app calls navigator.vibrate(5 + 10 * strength) when a magnet grabs a layer:
@@ -36,6 +36,8 @@ final class HapticPatternTests: XCTestCase {
         XCTAssertEqual(HapticPattern.pulses(from: "buzz"), [])
         XCTAssertEqual(HapticPattern.pulses(from: -20), [])
         XCTAssertEqual(HapticPattern.pulses(from: NSNull()), [])
+        XCTAssertEqual(HapticPattern.pulses(from: true), [])          // vibrate(true) is not 1 ms
+        XCTAssertEqual(HapticPattern.pulses(from: [10, true, 10] as [Any]), [])
     }
 
     func testPatternsAreBounded() {

@@ -10,6 +10,16 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The pure logic needs no Apple SDK: test it on Linux too (fast and cheap), which
+  # also keeps it portable (no CoreFoundation-only calls, see HapticPattern.isBoolean).
+  core-linux:
+    runs-on: ubuntu-24.04
+    container: swift:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test
+
   test:
     runs-on: macos-15
     timeout-minutes: 40
@@ -41,7 +51,10 @@ jobs:
           xcrun simctl list devices | grep "$udid"
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
 
-      - name: Test (unit + end-to-end in WKWebView)
+      - name: Test the core package on macOS (the Darwin code paths)
+        run: swift test
+
+      - name: Test the app (end-to-end in WKWebView)
         run: |
           xcodebuild test \
             -project RubikTutor.xcodeproj -scheme RubikTutor \
