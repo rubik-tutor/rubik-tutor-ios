@@ -19,9 +19,13 @@ final class WebAppTests: XCTestCase {
             addEventListener("unhandledrejection", (e) => __errors.push(String(e.reason)));
             """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         web = WKWebView(frame: CGRect(x: 0, y: 0, width: 390, height: 844), configuration: config)
-        // On screen, as in the app: off-screen pages may throttle timers and animation.
+        // On screen, as in the app. A UIWindow must belong to the app's window scene to
+        // be shown (iOS 13+); a web view in an unshown window counts as hidden, and
+        // WebKit may then suspend its web content process mid-load.
         window?.isHidden = true
-        let window = UIWindow(frame: web.frame)
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
+        window.frame = web.frame
         window.addSubview(web)
         window.makeKeyAndVisible()
         self.window = window
@@ -33,13 +37,14 @@ final class WebAppTests: XCTestCase {
         try await web.evaluateJavaScript(script)
     }
 
-    private func waitFor(_ condition: String, timeout: TimeInterval = 20) async throws {
+    private func waitFor(_ condition: String, timeout: TimeInterval = 45) async throws {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             if (try? await eval("Boolean(\(condition))")) as? Bool == true { return }
             try await Task.sleep(nanoseconds: 200_000_000)
         }
-        XCTFail("timed out waiting for: \(condition)")
+        let state = try? await eval("location.href + ' ' + document.readyState + ' scripts=' + document.scripts.length")
+        XCTFail("timed out waiting for: \(condition) (page: \(state ?? "?"))")
     }
 
     func testTheSitePaintsTheCubeWithoutScriptErrors() async throws {
@@ -62,9 +67,11 @@ final class WebAppTests: XCTestCase {
               setTimeout(() => fail("no answer from the worker"), 15000);
             });
             """, arguments: [:], in: nil, contentWorld: .page) as? String
+        // {id, result} on success, {id, error} on failure (worker.js protocol).
         XCTAssertNotNil(answer)
         XCTAssertTrue(answer?.contains("\"id\":7") == true, answer ?? "nil")
-        XCTAssertFalse(answer?.contains("\"error\"") == true, answer ?? "nil")
+        XCTAssertTrue(answer?.contains("\"result\":{") == true, answer ?? "nil")
+        XCTAssertTrue(answer?.contains("\"valid\":true") == true, answer ?? "nil")
     }
 
     func testVibrationIsBridgedToTheTapticEngine() async throws {
