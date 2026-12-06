@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gia sư Rubik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="static/app.css?v=2f6b945a6b">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
+      <rect x="1" y="1" width="8" height="8" rx="2" fill="#d32f2f"/><rect x="11" y="1" width="8" height="8" rx="2" fill="#2e9d48"/><rect x="21" y="1" width="8" height="8" rx="2" fill="#ffd500"/>
+      <rect x="1" y="11" width="8" height="8" rx="2" fill="#1f5fd6"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#ffffff" stroke="#c8c8c8"/><rect x="21" y="11" width="8" height="8" rx="2" fill="#ff7a00"/>
+      <rect x="1" y="21" width="8" height="8" rx="2" fill="#2e9d48"/><rect x="11" y="21" width="8" height="8" rx="2" fill="#d32f2f"/><rect x="21" y="21" width="8" height="8" rx="2" fill="#1f5fd6"/>
+    </svg>
+    <h1>Gia sư Rubik</h1>
+  </div>
+  <div class="chip" id="stageChip" aria-live="polite">Đang tải…</div>
+</header>
+
+<main class="layout">
+  <!-- The mat: the cube and everything that turns it -->
+  <section class="mat" aria-label="Khối Rubik">
+    <div id="scene" class="scene" title="Kéo để xoay góc nhìn"></div>
+    <div class="history" id="history" aria-label="Các nước đã đi"></div>
+    <div class="toolbar">
+      <button id="undo" title="Hoàn tác (Ctrl+Z)">↶ Hoàn tác</button>
+      <button id="redo" title="Làm lại">↷</button>
+      <button id="scramble">Xáo trộn</button>
+      <button id="reset">Khối mới</button>
+      <label class="speed">Tốc độ <input id="speed" type="range" min="1" max="10" value="6"></label>
+    </div>
+    <div class="pad" id="pad"></div>
+    <details class="more">
+      <summary>Lớp giữa, xoay rộng và xoay cả khối</summary>
+      <div class="pad" id="pad2"></div>
+    </details>
+    <details class="more">
+      <summary>Cảm giác xoay (nam châm)</summary>
+      <div class="finishes" id="magnets" role="group" aria-label="Lực nam châm">Nam châm</div>
+      <div class="finishes" id="feedback" role="group" aria-label="Phản hồi khi khớp nam châm">Phản hồi</div>
+      <p class="skin-note">Nam châm giữ lớp ở rãnh, rồi hút “xoạch” vào rãnh kế tiếp, hơi vượt qua rồi dừng.
+        Bấm nhanh liên tiếp (finger trick) thì các nước xoay nhanh dần như tay thật.</p>
+    </details>
+    <details class="more">
+      <summary>Giao diện khối (skin)</summary>
+      <div class="skin-picker" id="skins" role="group" aria-label="Kiểu khối"></div>
+      <div class="finishes" id="finishes" role="group" aria-label="Bề mặt">Bề mặt</div>
+      <div class="finishes" id="borders" role="group" aria-label="Viền">Viền</div>
+      <div class="finishes" id="inners" role="group" aria-label="Màu bên trong">Bên trong</div>
+      <p class="skin-note" id="skinNote"></p>
+    </details>
+    <p class="keys">Bàn phím: U R F D L B M E S X Y Z · giữ Shift để xoay ngược · Ctrl+Z hoàn tác</p>
+  </section>
+
+  <!-- The lesson: tabs -->
+  <section class="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="solve" aria-selected="true">Giải</button>
+      <button role="tab" data-tab="hint">Gợi ý</button>
+      <button role="tab" data-tab="edit">Nhập khối</button>
+      <button role="tab" data-tab="algs">Công thức</button>
+    </nav>
+
+    <div class="tab" id="tab-solve">
+      <div class="form-row">
+        <label>Phương pháp
+          <select id="method">
+            <option value="cfop:4LLL">CFOP — 4 lần nhìn lớp cuối (người mới)</option>
+            <option value="cfop:full-pll">CFOP — đủ 21 PLL</option>
+            <option value="twophase">Hai pha Kociemba (gần tối ưu)</option>
+            <option value="optimal">Ngắn nhất (IDA*)</option>
+          </select>
+        </label>
+        <label>Màu cross
+          <select id="crossColor"></select>
+        </label>
+      </div>
+      <button id="solve" class="primary wide">Giải khối hiện tại</button>
+      <div id="solveOut" class="out"></div>
+    </div>
+
+    <div class="tab" id="tab-hint" hidden>
+      <p class="lead">Đang kẹt giữa chừng? Gia sư cho bạn hai góc nhìn: bước tiếp theo của
+        phương pháp CFOP (để bạn giỏi lên) và lời giải ngắn nhất mà máy tìm được.</p>
+      <button id="hint" class="primary wide">Gợi ý cho tôi</button>
+      <div id="hintOut" class="out"></div>
+    </div>
+
+    <div class="tab" id="tab-edit" hidden>
+      <h2>Nhập công thức xáo trộn</h2>
+      <div class="form-row">
+        <input id="scrambleText" type="text" placeholder="Ví dụ: R U R' U' F2 D" autocomplete="off" spellcheck="false">
+        <button id="applyScramble">Áp dụng</button>
+      </div>
+      <h2>Tô màu khối thật của bạn</h2>
+      <p class="lead">Cầm khối với tâm trắng ở trên, tâm xanh lá ở trước. Chọn màu rồi chạm vào ô để tô.</p>
+      <div class="palette" id="palette"></div>
+      <div class="net" id="net"></div>
+      <div class="counts" id="counts"></div>
+      <div class="form-row">
+        <button id="fromCube">Lấy từ khối 3D</button>
+        <button id="editSolved">Khối đã giải</button>
+        <button id="checkNet" class="primary">Kiểm tra &amp; áp dụng</button>
+      </div>
+      <div id="editOut" class="out"></div>
+    </div>
+
+    <div class="tab" id="tab-algs" hidden>
+      <div class="segmented" id="algSets"></div>
+      <div class="cards" id="algCards"></div>
+    </div>
+  </section>
+</main>
+
+<script src="static/cube_model.js?v=2f6b945a6b"></script>
+<script src="static/renderer3d.js?v=2f6b945a6b"></script>
+<script src="static/app_logic.js?v=2f6b945a6b"></script>
+<script src="static/app.js?v=2f6b945a6b"></script>
+</body>
+</html>

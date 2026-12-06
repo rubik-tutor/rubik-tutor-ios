@@ -1,0 +1,200 @@
+/*
+ VOICE   calm, friendly coach — a practice table, not a dashboard
+ IDEA    a speedcubing mat: the cube sits on a dark mat under a soft light
+ PICTURE the 3D cube itself, large, with its move pad right below
+ COLOUR  the six sticker colours are the only bright hues; ink on warm paper, mat in deep slate
+ TYPE    Be Vietnam Pro (made for Vietnamese diacritics); four sizes
+*/
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f3ef, #111317);
+  --card: light-dark(#ffffff, #1a1d23);
+  --ink: light-dark(#17181b, #eceae6);
+  --muted: light-dark(#62656c, #a3a6ad);
+  --line: light-dark(#e2dfd8, #2c3038);
+  --mat: #1c2330;
+  --mat-ink: #e8ebf1;
+  --accent: #1f5fd6;
+  --accent-ink: #ffffff;
+  --good: #1f8a4c;
+  --bad: #c62828;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
+       font: 16px/1.55 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+h1 { font-size: 22px; line-height: 1.1; margin: 0; font-weight: 700; }
+h2 { font-size: 16px; margin: 18px 0 6px; }
+
+/* -- header ------------------------------------------------------------------ */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+       padding: 14px max(4vw, 16px); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.chip { font-size: 14px; padding: 5px 12px; border-radius: 999px; background: var(--card);
+        border: 1px solid var(--line); white-space: nowrap; }
+.chip.good { color: var(--good); border-color: var(--good); }
+.chip.bad { color: var(--bad); border-color: var(--bad); }
+
+/* -- layout ------------------------------------------------------------------ */
+.layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px;
+          padding: 0 max(4vw, 16px) 32px; max-width: 1240px; margin: 0 auto; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* -- the mat (3D cube) --------------------------------------------------------- */
+.mat { background: radial-gradient(120% 80% at 50% 25%, #2b3547 0%, var(--mat) 60%); color: var(--mat-ink);
+       border-radius: 18px; padding: 14px; position: sticky; top: 10px; }
+@media (max-width: 900px) { .mat { position: static; } }
+.scene { height: clamp(260px, 52vh, 430px); perspective: 1100px; display: flex; align-items: center;
+         justify-content: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cube-world { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.cubie { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.face { position: absolute; width: var(--face, 56px); height: var(--face, 56px);
+        left: calc(var(--face, 56px) / -2); top: calc(var(--face, 56px) / -2); background-color: var(--body, #0f1115);
+        border-radius: var(--face-radius, 7px); backface-visibility: hidden;
+        /* --shade: diffuse light from renderer3d.js (--light 1 = lit, 0.75 = facing away) */
+        --shade: linear-gradient(rgba(0, 0, 0, calc((1 - var(--light, 1)) * .9)), rgba(0, 0, 0, calc((1 - var(--light, 1)) * .9)));
+        --glint: linear-gradient(rgba(255, 255, 255, calc(var(--gloss, 0) * .5)), rgba(255, 255, 255, calc(var(--gloss, 0) * .5)));
+        background-image: var(--shade); }
+.face .sticker { position: absolute; inset: var(--inset, 4px); border-radius: var(--sticker-radius, 5px);
+                 background-image: var(--shade); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+
+/* -- skins: the scene carries the body colour / sticker shape as variables (app.js),
+      and one finish class. Light comes from the renderer, per face, by angle:
+      UV = glossy: the face shines (--gloss) when it meets the light at the right angle,
+      the same for every sticker of that face, and changes smoothly as it turns.
+      Matte = frosted: diffuse light only, a faint grain (a bitmap), softer colours.
+      No thin bright lines: 2 px rims shimmer when a face tilts. ---------------------- */
+.scene.finish-uv .sticker { background-image: var(--glint), var(--shade); }
+.scene.finish-uv .face { background-image: var(--glint), var(--shade); }
+.scene.finish-matte .sticker {
+  /* --grain: a small noise bitmap made once by app.js (an SVG noise filter flickered mid-turn) */
+  background-image: var(--shade), var(--grain, none), linear-gradient(rgba(255, 255, 255, .06), rgba(0, 0, 0, .06));
+  background-size: auto, 48px 48px, auto;   /* grain: 24 px of noise, smoothed 2x: soft, no shimmer */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07); }
+/* Stickerless: the coloured plastic *is* the piece, so the tile fills almost the whole face. */
+.scene.skin-stickerless .sticker { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+/* Edge-to-edge ("tràn viền"): tiles touch; a faint shaded line is all that separates them.
+   One class more than the rules above, so it wins in any skin/finish. */
+.scene.border-none .face .sticker { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .16); }
+/* ...and the walls of the gaps between pieces are in shadow: through the anti-aliased
+   seam a light inner plastic showed as grey dots where tiles meet. Shadow, not black:
+   walls also peek through where a face is seen edge-on, and there black read as a hole.
+   The renderer marks the walls a turn opens (.cut); those show the inner colour in full. */
+.scene.border-none .face.inner:not(.cut) {
+  background-image: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), var(--shade); }
+
+.skin-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.skin-picker button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 8px; font-size: 14px; }
+.mat .skin-picker button[aria-pressed=true], .mat .finishes button[aria-pressed=true] { border-color: #8fb0ff; background: #34405a; }
+.skin-group { grid-column: 1 / -1; margin: 6px 0 0; font-size: 13px; color: #8d97a8; }
+.skin-preview { display: grid; grid-template-columns: repeat(3, 9px); gap: 1px; padding: 2px; border-radius: 4px; flex: none; }
+.skin-preview i { width: 9px; height: 9px; border-radius: 2px; }
+.finishes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 2px; font-size: 14px; color: #b8c1d1; }
+.finishes button { display: inline-flex; align-items: center; gap: 6px; }
+.finishes .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); }
+.skin-note { color: #8d97a8; font-size: 13px; margin: 6px 0 0; }
+
+.history { display: flex; gap: 4px; overflow-x: auto; min-height: 30px; padding: 4px 0; scrollbar-width: thin; }
+.history .move { background: #2c3546; color: var(--mat-ink); border-color: #3a4558; flex: none; }
+.history .empty { color: #8d97a8; font-size: 14px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; }
+.mat button { background: #2c3546; color: var(--mat-ink); border: 1px solid #3a4558; }
+.mat button:hover { border-color: #8fb0ff; }
+.speed { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #b8c1d1; margin-left: auto; }
+.speed input { width: 90px; }
+
+.pad { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pad button { min-height: 44px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0; }
+.pad button.prime { color: #c9d6ff; }
+.more { margin-top: 10px; }
+.more summary { cursor: pointer; color: #b8c1d1; font-size: 14px; padding: 6px 0; }
+.keys { color: #8d97a8; font-size: 13px; margin: 10px 0 0; }
+@media (hover: none) { .keys { display: none; } }
+
+/* -- panel & tabs -------------------------------------------------------------- */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px 18px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -4px -4px 14px; overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 10px 14px; border-bottom: 3px solid transparent;
+               color: var(--muted); font-weight: 600; cursor: pointer; flex: none; min-height: 44px; }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
+.lead { color: var(--muted); margin: 0 0 12px; }
+
+button { border-radius: 10px; border: 1px solid var(--line); background: var(--card); padding: 8px 14px;
+         cursor: pointer; min-height: 40px; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #8fb0ff; outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.wide { width: 100%; min-height: 48px; }
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+.form-row label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); flex: 1 1 200px; }
+select, input[type=text] { font-size: 16px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line);
+                           background: var(--paper); min-height: 44px; }
+input[type=text] { flex: 1 1 220px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+/* -- output: summaries, steps, moves ------------------------------------------------ */
+.out { margin-top: 14px; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin-bottom: 10px; }
+.summary .big { font-size: 32px; font-weight: 700; line-height: 1; }
+.summary .muted, .muted { color: var(--muted); font-size: 14px; }
+.bars { display: grid; gap: 4px; margin: 4px 0 12px; }
+.bar { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 2.5em; gap: 8px; align-items: center; font-size: 14px; }
+.bar .track { height: 10px; background: var(--paper); border-radius: 5px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); border-radius: 5px; }
+.bar .n { text-align: right; font-variant-numeric: tabular-nums; }
+.player { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.player .status { margin-left: auto; color: var(--muted); font-size: 14px; }
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.step { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer;
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+.step.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(31, 95, 214, .15); }
+.step > :not(svg) { grid-column: 1; }
+.step .stage { font-size: 12px; color: var(--accent); font-weight: 600; }
+.step .title { font-weight: 600; }
+.step .explain { color: var(--muted); font-size: 14px; grid-column: 1 / -1 !important; }
+.step svg { grid-row: 1 / span 3; grid-column: 2; }
+.moves { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.move { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; padding: 2px 7px; font-weight: 600;
+        border-radius: 6px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); white-space: nowrap; }
+.move.done { opacity: .45; }
+.move.current { background: var(--accent); color: var(--accent-ink); opacity: 1; }
+.notice { padding: 10px 12px; border-radius: 10px; background: var(--paper); border-left: 4px solid var(--accent); }
+.notice.bad { border-left-color: var(--bad); }
+.notice.good { border-left-color: var(--good); }
+.hint-block { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 10px; }
+.hint-block h3 { font-size: 15px; margin: 0 0 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.choices button { font-family: ui-monospace, "SF Mono", Menlo, monospace; min-width: 56px; }
+
+/* -- colour editor ---------------------------------------------------------------- */
+.palette { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.swatch { width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--line); padding: 0; }
+.swatch[aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
+.net { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; max-width: 520px; }
+.net button { aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 5px; border: 1px solid rgba(0, 0, 0, .25); }
+.net button.center { cursor: not-allowed; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .25); }
+.counts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); margin: 10px 0; }
+.counts .off { color: var(--bad); font-weight: 600; }
+
+/* -- algorithm library ----------------------------------------------------------- */
+.segmented { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.segmented button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid;
+        grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; align-items: start; }
+.card svg { grid-row: 1 / span 4; }
+.card .name { font-weight: 700; }
+.card .alg { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.card .hint { font-size: 13px; color: var(--muted); }
+.card .actions { display: flex; gap: 6px; }
+.card .actions button { min-height: 36px; padding: 4px 10px; font-size: 14px; }
+
+@media (max-width: 600px) {
+  .tabs { margin: -4px -8px 14px; }
+  .tabs button { flex: 1 1 0; padding: 10px 2px; font-size: 14px; white-space: nowrap; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
