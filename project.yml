@@ -1,0 +1,77 @@
+# XcodeGen spec: `xcodegen generate` writes RubikTutor.xcodeproj from this file.
+# The .xcodeproj is generated (and git-ignored): this short file is the source of truth,
+# instead of a several-thousand-line project.pbxproj that is painful to review or merge.
+name: RubikTutor
+options:
+  bundleIdPrefix: io.github.rubik-tutor
+  deploymentTarget:
+    iOS: "16.0"            # module Web Workers in WKWebView need iOS 15+; 16 for SwiftUI basics
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""   # set your Apple team here (or in Xcode) to run on a device
+
+targets:
+  RubikTutor:
+    type: application
+    platform: iOS
+    sources:
+      - path: RubikTutor
+        excludes: ["Site/**", "Info.plist", "NativeBridge.js"]
+      # Injected into the page at runtime (TutorWebView.swift), so a resource, not code.
+      - path: RubikTutor/NativeBridge.js
+        buildPhase: resources
+      # The web app, copied into the bundle as a *folder* (keeps static/engine/...).
+      - path: RubikTutor/Site
+        type: folder
+        buildPhase: resources
+    info:
+      path: RubikTutor/Info.plist
+      properties:
+        CFBundleDisplayName: Gia sư Rubik
+        CFBundleDevelopmentRegion: vi
+        UILaunchScreen:
+          UIColorName: Paper
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rubik-tutor.ios
+        TARGETED_DEVICE_FAMILY: "1,2"          # iPhone and iPad
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  RubikTutorTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [RubikTutorTests]
+    dependencies:
+      - target: RubikTutor               # tests run inside the app (TEST_HOST)
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.rubik-tutor.ios.tests
+
+schemes:
+  RubikTutor:
+    build:
+      targets:
+        RubikTutor: all
+        RubikTutorTests: [test]
+    test:
+      targets: [RubikTutorTests]
+      gatherCoverageData: true
