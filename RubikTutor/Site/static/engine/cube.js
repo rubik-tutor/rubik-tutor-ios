@@ -8,8 +8,8 @@
  * sticker) and the move definitions (axis + selected layers) come from Python via
  * data.js, and every move is "rotate the stickers of some layers by 90 degrees".
  */
-import DATA from "./data.js?v=e45c357279";
-import { parse, pyRepr } from "./notation.js?v=e45c357279";
+import DATA from "./data.js?v=34c8881d13";
+import { parse, pyRepr } from "./notation.js?v=34c8881d13";
 
 export const FACES = "URFDLB";
 export const SOLVED = DATA.solved;
