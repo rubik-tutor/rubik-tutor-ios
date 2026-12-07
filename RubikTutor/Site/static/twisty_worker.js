@@ -8,7 +8,7 @@
  * rotation of every piece); the worker answers {id, result} or {id, error}.
  */
 "use strict";
-importScripts("twisty.js?v=71941ae616", "puzzles.js?v=71941ae616", "twisty_solver.js?v=71941ae616");
+importScripts("twisty.js?v=b97d548881", "puzzles.js?v=b97d548881", "twisty_solver.js?v=b97d548881");
 
 const built = new Map();   // puzzle id -> a Twisty.Puzzle to load states into
 
