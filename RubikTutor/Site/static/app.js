@@ -34,7 +34,7 @@
   // -- small helpers -------------------------------------------------------------
   // The engine lives in a Web Worker: searching for seconds never freezes the page.
   // call(name, payload) mirrors the Python API (rubik/api.py) and returns a Promise.
-  const engine = new Worker("static/engine/worker.js?v=34c8881d13", { type: "module" });
+  const engine = new Worker("static/engine/worker.js?v=fa785de4ac", { type: "module" });
   const pending = new Map();
   let lastId = 0;
   engine.onmessage = ({ data }) => {
@@ -59,7 +59,7 @@
   let solverWorker = null;
   function solveIn(puzzleId, rot, method) {
     if (!solverWorker) {
-      solverWorker = new Worker("static/twisty_worker.js?v=34c8881d13");
+      solverWorker = new Worker("static/twisty_worker.js?v=fa785de4ac");
       solverWorker.onmessage = ({ data }) => {
         const p = pending.get(data.id);
         pending.delete(data.id);
@@ -880,17 +880,16 @@
     $("ftBpm").value = value;
     const reps = Math.max(1, Math.min(30, +$("ftReps").value || seq.order));
     const plan = FT.drillSchedule(value, unit, steps.length, reps);
-    const lead = plan.events.filter((e) => e.k < 0).length;
     const ctx = audioContext();
     const t0 = performance.now() + 200, a0 = ctx ? ctx.currentTime + 0.2 : 0;
     const follow = $("ftFollow").checked;
     drill = { timers: [], nodes: [] };
     $("ftGo").textContent = "■ Dừng";
     $("ftResult").replaceChildren();
-    plan.events.forEach(({ t, click: kind, k, rep }, i) => {
+    plan.events.forEach(({ t, click: kind, k, rep, count }) => {
       if (ctx && kind) drill.nodes.push(click(ctx, a0 + t / 1000, kind));
       drill.timers.push(setTimeout(() => {
-        if (k < 0) { setNow(String(lead - i), "Chuẩn bị…"); return; }
+        if (k < 0) { setNow(String(count), "Chuẩn bị — đặt tay lên khối…"); return; }
         highlight(k);
         setNow(steps[k].move, `${steps[k].label} · lượt ${rep}/${reps}`);
         if (follow) showOnCube([steps[k].move]);
