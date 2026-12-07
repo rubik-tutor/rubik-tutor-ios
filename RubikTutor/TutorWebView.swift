@@ -47,6 +47,15 @@ struct TutorWebView: UIViewRepresentable {
             return nil
         }
 
+        /// The camera scan (getUserMedia). The page is our own bundled site, so WebKit's
+        /// per-site prompt would only repeat the system one (NSCameraUsageDescription):
+        /// grant the camera, nothing else (there is no microphone use).
+        func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                     initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                     decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+            decisionHandler(type == .camera ? .grant : .deny)
+        }
+
         /// Under memory pressure iOS may kill the web content process; the page would
         /// turn blank. Reload it (the state is in localStorage only for preferences).
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

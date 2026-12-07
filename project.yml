@@ -56,6 +56,8 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        # The "Nhập khối" tab can scan a real cube (getUserMedia); iOS shows this text once.
+        NSCameraUsageDescription: Gia sư Rubik dùng camera để đọc màu 6 mặt khối Rubik của bạn. Ảnh không được lưu hay gửi đi đâu.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.rubik-tutor.ios

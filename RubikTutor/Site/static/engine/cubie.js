@@ -10,8 +10,8 @@
  * equal permutation parities), which is how a mis-entered cube is caught before
  * searching for a solution that does not exist.
  */
-import { Cube, FACE_NORMALS, FACES, faceletIndex } from "./cube.js?v=f59eb5e871";
-import { parse } from "./notation.js?v=f59eb5e871";
+import { Cube, FACE_NORMALS, FACES, faceletIndex } from "./cube.js?v=e45c357279";
+import { parse } from "./notation.js?v=e45c357279";
 
 export const CORNER_NAMES = ["URF", "UFL", "ULB", "UBR", "DFR", "DLF", "DBL", "DRB"];
 export const EDGE_NAMES = ["UR", "UF", "UL", "UB", "DR", "DF", "DL", "DB", "FR", "FL", "BL", "BR"];
