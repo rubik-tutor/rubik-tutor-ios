@@ -5,14 +5,14 @@
  * which engine answers. `handle(name, payload)` is the single entry point used by the
  * Web Worker (worker.js) and by the tests.
  */
-import DATA from "./data.js?v=db4cff8273";
-import { Cube } from "./cube.js?v=db4cff8273";
-import { byStage, solveCfop } from "./cfop.js?v=db4cff8273";
-import { CubieCube, InvalidCube } from "./cubie.js?v=db4cff8273";
-import { invert, parse, randomScramble } from "./notation.js?v=db4cff8273";
-import { BEST_FIRST_BUDGET, BEST_FIRST_DEPTH, bestFirstMoves, cfopStage, hint as tutorHint, shortestSolution } from "./tutor.js?v=db4cff8273";
-import { prepareTables, solve as twoPhase } from "./twophase.js?v=db4cff8273";
-import { solvePair, solveCross, SLOTS } from "./cfop.js?v=db4cff8273";
+import DATA from "./data.js?v=f7fc88def7";
+import { Cube } from "./cube.js?v=f7fc88def7";
+import { byStage, solveCfop } from "./cfop.js?v=f7fc88def7";
+import { CubieCube, InvalidCube } from "./cubie.js?v=f7fc88def7";
+import { invert, parse, randomScramble } from "./notation.js?v=f7fc88def7";
+import { BEST_FIRST_BUDGET, BEST_FIRST_DEPTH, bestFirstMoves, cfopStage, hint as tutorHint, shortestSolution } from "./tutor.js?v=f7fc88def7";
+import { prepareTables, solve as twoPhase } from "./twophase.js?v=f7fc88def7";
+import { solvePair, solveCross, SLOTS } from "./cfop.js?v=f7fc88def7";
 
 export const MAX_SCRAMBLE_CHARS = 600;
 /** Seconds the "shortest solution" method may spend proving optimality. */
