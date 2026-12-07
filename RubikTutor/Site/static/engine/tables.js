@@ -10,9 +10,9 @@
  * (about a second in a Web Worker) and keeps them in memory. Typed arrays
  * (Uint16Array, Uint8Array) play the role of Python's array('H') and bytearray.
  */
-import { COORDS, PHASE2_MOVES, SOLVED } from "./coords.js?v=98eef8a469";
-import { CubieCube } from "./cubie.js?v=98eef8a469";
-import { FACE_TURNS } from "./cube.js?v=98eef8a469";
+import { COORDS, PHASE2_MOVES, SOLVED } from "./coords.js?v=db4cff8273";
+import { CubieCube } from "./cubie.js?v=db4cff8273";
+import { FACE_TURNS } from "./cube.js?v=db4cff8273";
 
 export const UNKNOWN = 255;
 export const PHASE2_COLUMNS = PHASE2_MOVES.map((m) => FACE_TURNS.indexOf(m));
