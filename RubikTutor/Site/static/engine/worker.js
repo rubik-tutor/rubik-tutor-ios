@@ -5,7 +5,7 @@
  * {id, error}. Requests are handled one at a time, in order (a worker is a single
  * thread) — the browser equivalent of the Python server's lock.
  */
-import { handle } from "./api.js?v=d6edce1366";
+import { handle } from "./api.js?v=a122aa7887";
 
 self.onmessage = ({ data: { id, name, payload } }) => {
   try {
