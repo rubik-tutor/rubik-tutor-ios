@@ -1,3 +1,3 @@
 repo:   https://github.com/rubik-tutor/rubik-tutor.github.io
-commit: 71d2da3ffa84e2e72ef9684a4e1b07720a47953f
-date:   2026-12-07T08:03:19+07:00
+commit: 2c3f02bab251f7a0e30583382254028f8dce11a8
+date:   2026-12-07T08:07:42+07:00
