@@ -34,7 +34,7 @@
   // -- small helpers -------------------------------------------------------------
   // The engine lives in a Web Worker: searching for seconds never freezes the page.
   // call(name, payload) mirrors the Python API (rubik/api.py) and returns a Promise.
-  const engine = new Worker("static/engine/worker.js?v=a122aa7887", { type: "module" });
+  const engine = new Worker("static/engine/worker.js?v=98eef8a469", { type: "module" });
   const pending = new Map();
   let lastId = 0;
   engine.onmessage = ({ data }) => {
@@ -59,7 +59,7 @@
   let solverWorker = null;
   function solveIn(puzzleId, rot) {
     if (!solverWorker) {
-      solverWorker = new Worker("static/twisty_worker.js?v=a122aa7887");
+      solverWorker = new Worker("static/twisty_worker.js?v=98eef8a469");
       solverWorker.onmessage = ({ data }) => {
         const p = pending.get(data.id);
         pending.delete(data.id);
@@ -789,8 +789,7 @@
     $("twistyNote").textContent = solvable
       ? "“Giải” tìm lời giải bằng máy (chạy ngầm, không làm đứng trang). “Tua ngược” chỉ đi lại các nước đã " +
         "xoay theo thứ tự ngược — một phép nghịch đảo, không phải bộ giải."
-      : "Bộ giải cho khối này đang được viết. Hiện có “Tua ngược”: đi lại các nước đã xoay theo thứ tự ngược — " +
-        "một phép nghịch đảo, không phải bộ giải.";
+      : "Khối này chưa có bộ giải. “Tua ngược” đi lại các nước đã xoay theo thứ tự ngược — một phép nghịch đảo.";
   }
 
   // -- solving the other puzzles -------------------------------------------------------------
