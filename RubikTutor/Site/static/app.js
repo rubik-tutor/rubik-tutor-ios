@@ -34,7 +34,7 @@
   // -- small helpers -------------------------------------------------------------
   // The engine lives in a Web Worker: searching for seconds never freezes the page.
   // call(name, payload) mirrors the Python API (rubik/api.py) and returns a Promise.
-  const engine = new Worker("static/engine/worker.js?v=7826154626", { type: "module" });
+  const engine = new Worker("static/engine/worker.js?v=90c04e9d32", { type: "module" });
   const pending = new Map();
   let lastId = 0;
   engine.onmessage = ({ data }) => {
@@ -59,7 +59,7 @@
   let solverWorker = null;
   function solveIn(puzzleId, rot, method) {
     if (!solverWorker) {
-      solverWorker = new Worker("static/twisty_worker.js?v=7826154626");
+      solverWorker = new Worker("static/twisty_worker.js?v=90c04e9d32");
       solverWorker.onmessage = ({ data }) => {
         const p = pending.get(data.id);
         pending.delete(data.id);
