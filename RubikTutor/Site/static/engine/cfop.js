@@ -12,12 +12,12 @@
  * The explanations are the Python f-strings, character for character: the tests
  * compare the lessons produced by both engines.
  */
-import DATA from "./data.js?v=90c04e9d32";
-import { Cube, FACE_TURNS } from "./cube.js?v=90c04e9d32";
-import { CORNER_NAMES, CubieCube, EDGE_NAMES } from "./cubie.js?v=90c04e9d32";
-import { moveCount, parse } from "./notation.js?v=90c04e9d32";
-import { idaStar } from "./search.js?v=90c04e9d32";
-import { cached, UNKNOWN } from "./tables.js?v=90c04e9d32";
+import DATA from "./data.js?v=b38e92977d";
+import { Cube, FACE_TURNS } from "./cube.js?v=b38e92977d";
+import { CORNER_NAMES, CubieCube, EDGE_NAMES } from "./cubie.js?v=b38e92977d";
+import { moveCount, parse } from "./notation.js?v=b38e92977d";
+import { idaStar } from "./search.js?v=b38e92977d";
+import { cached, UNKNOWN } from "./tables.js?v=b38e92977d";
 
 // =============================================================================
 // pieces — a piece value is position*3 + twist (corner) or position*2 + flip (edge)

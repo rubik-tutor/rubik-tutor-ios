@@ -10,11 +10,11 @@
  *
  * The search order is exactly Python's, so both engines find the same solutions.
  */
-import * as coords from "./coords.js?v=90c04e9d32";
-import { FACE_TURNS } from "./cube.js?v=90c04e9d32";
-import { asCubie } from "./cubie.js?v=90c04e9d32";
-import { idaStar, now } from "./search.js?v=90c04e9d32";
-import { moveTable, phase2Tables, pruningTable, sliceMoveTable, SLICE_SOLVED_COMB } from "./tables.js?v=90c04e9d32";
+import * as coords from "./coords.js?v=b38e92977d";
+import { FACE_TURNS } from "./cube.js?v=b38e92977d";
+import { asCubie } from "./cubie.js?v=b38e92977d";
+import { idaStar, now } from "./search.js?v=b38e92977d";
+import { moveTable, phase2Tables, pruningTable, sliceMoveTable, SLICE_SOLVED_COMB } from "./tables.js?v=b38e92977d";
 
 const FACE = Array.from({ length: 18 }, (_, m) => Math.floor(m / 3));
 const PHASE2_MOVE_INDEX = coords.PHASE2_MOVES.map((m) => FACE_TURNS.indexOf(m));
