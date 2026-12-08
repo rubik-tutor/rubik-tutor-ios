@@ -9,7 +9,7 @@
  * answers {id, result} or {id, error}.
  */
 "use strict";
-importScripts("twisty.js?v=b38e92977d", "puzzles.js?v=b38e92977d", "twisty_solver.js?v=b38e92977d");
+importScripts("twisty.js?v=d4bac98881", "puzzles.js?v=d4bac98881", "twisty_solver.js?v=d4bac98881");
 
 const built = new Map();   // puzzle id -> a Twisty.Puzzle to load states into
 
