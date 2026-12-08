@@ -12,8 +12,8 @@
  * Ranking tricks: the combinatorial number system for subsets, the Lehmer code
  * (factorial number system) for permutations.
  */
-import { CubieCube } from "./cubie.js?v=fa785de4ac";
-import { FACE_TURNS } from "./cube.js?v=fa785de4ac";
+import { CubieCube } from "./cubie.js?v=a678cf8e30";
+import { FACE_TURNS } from "./cube.js?v=a678cf8e30";
 
 export const PHASE2_MOVES = ["U", "U2", "U'", "D", "D2", "D'", "R2", "L2", "F2", "B2"];
 export const U_EDGES = [0, 1, 2, 3];
