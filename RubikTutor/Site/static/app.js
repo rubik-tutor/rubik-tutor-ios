@@ -34,7 +34,7 @@
   // -- small helpers -------------------------------------------------------------
   // The engine lives in a Web Worker: searching for seconds never freezes the page.
   // call(name, payload) mirrors the Python API (rubik/api.py) and returns a Promise.
-  const engine = new Worker("static/engine/worker.js?v=4ec76bb208", { type: "module" });
+  const engine = new Worker("static/engine/worker.js?v=1d961be92e", { type: "module" });
   const pending = new Map();
   let lastId = 0;
   engine.onmessage = ({ data }) => {
@@ -59,7 +59,7 @@
   let solverWorker = null;
   function solveIn(puzzleId, rot, method) {
     if (!solverWorker) {
-      solverWorker = new Worker("static/twisty_worker.js?v=4ec76bb208");
+      solverWorker = new Worker("static/twisty_worker.js?v=1d961be92e");
       solverWorker.onmessage = ({ data }) => {
         const p = pending.get(data.id);
         pending.delete(data.id);
@@ -1433,7 +1433,7 @@
     $("twistyName").textContent = puzzle.name;
     $("twistyIntro").textContent = puzzle.intro;
     $("twistyFacts").replaceChildren(...puzzle.facts.map((f) => el("li", "", f)));
-    $("twistyMethod").textContent = puzzle.method;
+    $("twistyLessonMethod").textContent = puzzle.method;
     $("twistyNotation").replaceChildren(...puzzle.notation.map((f) => el("li", "", f)));
     $("twistyEditNotation").replaceChildren(...puzzle.notation.map((f) => el("li", "", f)));
     $("twistySolveLead").textContent = puzzle.solver || puzzle.intro;
@@ -1509,7 +1509,11 @@
     const view3 = TwistySolver.cube3View(m);
     // The 3x3 engine's own methods; CFOP builds its cross on the bottom face (D).
     const [base, ll] = method.split(":");
-    const data = await call("solve", { facelets: view3.facelets, method: base, ll, cross: "D" });
+    const payload = { facelets: view3.facelets, method: base, ll, cross: "D" };
+    // Two-phase searches the centres' spins too (engine/supercube.js): ~24 moves in all,
+    // where solving the stickers first and the centres after took ~73.
+    if (base === "twophase") payload.centres = TwistySolver.centreSpins(m, view3.frame);
+    const data = await call("solve", payload);
     const steps = data.steps.filter((s) => s.moves.length).map((s, i) => ({
       title: s.title, moves: TwistySolver.fromCube3(m, s.moves, view3.frame),
       explanation: (i ? "" : "Mỗi viên mang “màu ảo” của ô nhà nó trên khối 3x3, rồi bộ giải 3x3 giải nó. Tên màu " +
@@ -1517,8 +1521,15 @@
                               "trước, xanh dương = sau, đỏ = phải, cam = trái. ") + s.explanation,
     }));
     // The facelets do not see a centre's spin; a Mirror cube does (an off-centre box
-    // turned on its own leaves a gap): turn the centres home with centre-only algorithms.
-    const centres = TwistySolver.mirrorCentres(m, steps.flatMap((s) => s.moves));
+    // turned on its own leaves a gap): after CFOP or IDA*, which solve only the stickers,
+    // turn the centres home with centre-only algorithms (none left after two-phase).
+    let centres = TwistySolver.mirrorCentres(m, steps.flatMap((s) => s.moves));
+    // Stickers already solved, one centre half a turn off: its 12-move algorithm beats
+    // two-phase's 18 or so. Keep whichever is shorter.
+    if (base === "twophase" && view3.facelets === DATA.solved) {
+      const direct = TwistySolver.mirrorCentres(m, []);
+      if (direct.length < steps.reduce((n, s) => n + s.moves.length, 0)) { steps.length = 0; centres = direct; }
+    }
     if (centres.length) {
       steps.push({ title: `Xoay tâm về đúng hướng — ${centres.length} nước`, moves: centres,
                    explanation: "Các công thức chỉ xoay tâm tại chỗ, mọi viên khác về lại chỗ cũ: (X A B X2 A' B')×2 " +

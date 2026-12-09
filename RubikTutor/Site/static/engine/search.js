@@ -11,7 +11,7 @@
  * `deadline` (seconds, on the performance.now() clock) the search stops when time is
  * up and still reports what it proved.
  */
-import { AXIS } from "./notation.js?v=4ec76bb208";
+import { AXIS } from "./notation.js?v=1d961be92e";
 
 const FIRST_OF_PAIR = "URF";
 
