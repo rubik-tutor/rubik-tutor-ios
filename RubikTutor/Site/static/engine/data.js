@@ -884,214 +884,983 @@ export default {
   "L": "z'"
  },
  "algorithms": {
+  "CROSS": [
+   {
+    "name": "Cross 1",
+    "alg": "F2",
+    "hint": "Cạnh trắng-xanh lá ở tầng trên, phía trước, màu trắng nhìn lên.",
+    "group": "Cạnh ở tầng trên"
+   },
+   {
+    "name": "Cross 2",
+    "alg": "U L F' L'",
+    "hint": "Cạnh trắng-xanh lá ở tầng trên, phía trước, màu trắng nhìn ra trước.",
+    "group": "Cạnh ở tầng trên"
+   },
+   {
+    "name": "Cross 3",
+    "alg": "D R' D'",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe trước-phải, màu trắng nhìn ra trước.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 4",
+    "alg": "F",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe trước-phải, màu trắng nhìn sang phải.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 5",
+    "alg": "D' L D",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe trước-trái, màu trắng nhìn ra trước.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 6",
+    "alg": "F'",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe trước-trái, màu trắng nhìn sang trái.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 7",
+    "alg": "D R D'",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe sau-phải, màu trắng nhìn ra sau.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 8",
+    "alg": "R2 F R2",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe sau-phải, màu trắng nhìn sang phải.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 9",
+    "alg": "D' L' D",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe sau-trái, màu trắng nhìn ra sau.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 10",
+    "alg": "L2 F' L2",
+    "hint": "Cạnh trắng-xanh lá ở tầng giữa, khe sau-trái, màu trắng nhìn sang trái.",
+    "group": "Cạnh ở tầng giữa"
+   },
+   {
+    "name": "Cross 11",
+    "alg": "F D' L D",
+    "hint": "Cạnh trắng-xanh lá ở đáy, phía trước, màu trắng nhìn ra trước.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 12",
+    "alg": "R2 U F2 U' R2",
+    "hint": "Cạnh trắng-xanh lá ở đáy, bên phải, màu trắng nhìn xuống; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 13",
+    "alg": "F' R U F R'",
+    "hint": "Cạnh trắng-xanh lá ở đáy, bên phải, màu trắng nhìn sang phải; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 14",
+    "alg": "F2 U L2 U' F2",
+    "hint": "Cạnh trắng-xanh lá ở đáy, bên trái, màu trắng nhìn xuống; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 15",
+    "alg": "F L' U' F' L",
+    "hint": "Cạnh trắng-xanh lá ở đáy, bên trái, màu trắng nhìn sang trái; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 16",
+    "alg": "R L D2 R' L'",
+    "hint": "Cạnh trắng-xanh lá ở đáy, phía sau, màu trắng nhìn xuống; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   },
+   {
+    "name": "Cross 17",
+    "alg": "F D2 F' D' R' D'",
+    "hint": "Cạnh trắng-xanh lá ở đáy, phía sau, màu trắng nhìn ra sau; cạnh trắng đang chiếm chỗ đáy-trước phải đổi chỗ với nó.",
+    "group": "Cạnh ở đáy"
+   }
+  ],
+  "F2L": [
+   {
+    "name": "F2L 1",
+    "alg": "R U2 R' U' R U R'",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn lên; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 2",
+    "alg": "F U R U' R' F' R U' R'",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn lên; cạnh ở tầng trên, bên phải, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 3",
+    "alg": "R2 U2 R' U' R U' R2",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn lên; cạnh ở tầng trên, phía sau, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 4",
+    "alg": "F' U2 F U F' U' F",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn lên; cạnh ở tầng trên, phía trước, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 5",
+    "alg": "R U R' U R U' R'",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn lên; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 6",
+    "alg": "F' U2 F2 R' F' R",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn lên; cạnh ở tầng trên, phía trước, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 7",
+    "alg": "R U2 R' U R U' R'",
+    "hint": "Góc ở tầng trên, góc trước-trái, màu trắng nhìn lên; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 8",
+    "alg": "R U R' F' U' F",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn lên; cạnh ở tầng trên, phía trước, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 9",
+    "alg": "R U' R' U R U R'",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn ra sau; cạnh ở tầng trên, phía sau, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 10",
+    "alg": "R U' R' U2 F' U' F",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn sang phải; cạnh ở tầng trên, bên phải, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 11",
+    "alg": "R' U2 R2 U R2 U R",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn sang phải; cạnh ở tầng trên, phía trước, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 12",
+    "alg": "F' U F",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn ra sau; cạnh ở tầng trên, bên phải, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 13",
+    "alg": "R U' R' U' R U R'",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn sang trái; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 14",
+    "alg": "R' U' R F R' F' U R",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn sang phải; cạnh ở tầng trên, bên trái, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 15",
+    "alg": "R U R'",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn sang phải; cạnh ở tầng trên, phía sau, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 16",
+    "alg": "R2 U2 F R2 F' U2 R2",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn sang phải; cạnh ở tầng trên, phía sau, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 17",
+    "alg": "R U' R'",
+    "hint": "Góc ở tầng trên, góc trước-trái, màu trắng nhìn sang trái; cạnh ở tầng trên, phía trước, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 18",
+    "alg": "R U2 R' U F' U' F",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn sang phải; cạnh ở tầng trên, phía sau, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 19",
+    "alg": "F' U F U2 R U R'",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn ra trước; cạnh ở tầng trên, phía trước, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 20",
+    "alg": "F' U F U' F' U' F",
+    "hint": "Góc ở tầng trên, góc trước-trái, màu trắng nhìn sang trái; cạnh ở tầng trên, bên trái, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 21",
+    "alg": "R U2 R' U2 R U' R'",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn sang phải; cạnh ở tầng trên, phía trước, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 22",
+    "alg": "F' U' F",
+    "hint": "Góc ở tầng trên, ngay trên khe, màu trắng nhìn ra trước; cạnh ở tầng trên, bên trái, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 23",
+    "alg": "R U R' U2 R U' R'",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn sang phải; cạnh ở tầng trên, bên trái, màu xanh lá nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 24",
+    "alg": "R U' R' U F' U' F",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn sang phải; cạnh ở tầng trên, bên trái, màu cam nhìn lên.",
+    "group": "Góc và cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 25",
+    "alg": "R2 U2 R2 U' R2 U' R2",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn lên; cạnh đã nằm đúng trong khe.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 26",
+    "alg": "F' U2 F R U R'",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn lên; cạnh trong khe nhưng bị lật.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 27",
+    "alg": "R U R' U2 R U R'",
+    "hint": "Góc ở tầng trên, góc trước-trái, màu trắng nhìn ra trước; cạnh đã nằm đúng trong khe.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 28",
+    "alg": "F' U' F U' R U R'",
+    "hint": "Góc ở tầng trên, góc trước-trái, màu trắng nhìn ra trước; cạnh trong khe nhưng bị lật.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 29",
+    "alg": "R U' R' U2 R U' R'",
+    "hint": "Góc ở tầng trên, góc sau-phải, màu trắng nhìn sang phải; cạnh đã nằm đúng trong khe.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 30",
+    "alg": "R U R' U' F' U F",
+    "hint": "Góc ở tầng trên, góc sau-trái, màu trắng nhìn ra sau; cạnh trong khe nhưng bị lật.",
+    "group": "Góc ở tầng trên, cạnh trong khe"
+   },
+   {
+    "name": "F2L 31",
+    "alg": "R' F R F' R U R'",
+    "hint": "Góc đã nằm đúng trong khe; cạnh ở tầng trên, phía sau, màu xanh lá nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 32",
+    "alg": "R U R' U' F' U' F",
+    "hint": "Góc đã nằm đúng trong khe; cạnh ở tầng trên, bên trái, màu cam nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 33",
+    "alg": "R U' R' U R U' R'",
+    "hint": "Góc trong khe, màu trắng nhìn ra trước; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 34",
+    "alg": "R U' R' F' U' F",
+    "hint": "Góc trong khe, màu trắng nhìn ra trước; cạnh ở tầng trên, phía sau, màu cam nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 35",
+    "alg": "R U R' U' R U R'",
+    "hint": "Góc trong khe, màu trắng nhìn sang phải; cạnh ở tầng trên, bên phải, màu xanh lá nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 36",
+    "alg": "R U2 R' F' U2 F",
+    "hint": "Góc trong khe, màu trắng nhìn sang phải; cạnh ở tầng trên, phía trước, màu cam nhìn lên.",
+    "group": "Góc trong khe, cạnh ở tầng trên"
+   },
+   {
+    "name": "F2L 37",
+    "alg": "R U' R U2 F R2 F' U2 R2",
+    "hint": "Góc đã nằm đúng trong khe; cạnh trong khe nhưng bị lật.",
+    "group": "Góc và cạnh đều trong khe"
+   },
+   {
+    "name": "F2L 38",
+    "alg": "R2 U2 R' U' R U' R' U2 R'",
+    "hint": "Góc trong khe, màu trắng nhìn ra trước; cạnh đã nằm đúng trong khe.",
+    "group": "Góc và cạnh đều trong khe"
+   },
+   {
+    "name": "F2L 39",
+    "alg": "R F U R U' R' F' U' R'",
+    "hint": "Góc trong khe, màu trắng nhìn ra trước; cạnh trong khe nhưng bị lật.",
+    "group": "Góc và cạnh đều trong khe"
+   },
+   {
+    "name": "F2L 40",
+    "alg": "R U2 R U R' U R U2 R2",
+    "hint": "Góc trong khe, màu trắng nhìn sang phải; cạnh đã nằm đúng trong khe.",
+    "group": "Góc và cạnh đều trong khe"
+   },
+   {
+    "name": "F2L 41",
+    "alg": "R U F R U R' U' F' R'",
+    "hint": "Góc trong khe, màu trắng nhìn sang phải; cạnh trong khe nhưng bị lật.",
+    "group": "Góc và cạnh đều trong khe"
+   }
+  ],
   "OLL_EDGES": [
    {
     "name": "Line",
     "alg": "F R U R' U' F'",
-    "hint": "Hai cạnh đối diện đã đúng màu, tạo thành một đường thẳng ngang (cầm đường nằm ngang)."
+    "hint": "Hai cạnh đối diện đã đúng màu, tạo thành một đường thẳng ngang (cầm đường nằm ngang).",
+    "group": ""
    },
    {
     "name": "L-shape",
     "alg": "f R U R' U' f'",
-    "hint": "Hai cạnh kề nhau đã đúng màu, tạo hình chữ L (cầm chữ L ở góc sau-trái)."
+    "hint": "Hai cạnh kề nhau đã đúng màu, tạo hình chữ L (cầm chữ L ở góc sau-trái).",
+    "group": ""
    },
    {
     "name": "Dot",
     "alg": "F R U R' U' F' f R U R' U' f'",
-    "hint": "Chỉ có tâm đúng màu, không cạnh nào đúng: làm 'Line' rồi 'L-shape'."
+    "hint": "Chỉ có tâm đúng màu, không cạnh nào đúng: làm 'Line' rồi 'L-shape'.",
+    "group": ""
    }
   ],
   "OLL_CORNERS": [
    {
     "name": "Sune",
     "alg": "R U R' U R U2 R'",
-    "hint": "Đúng một góc đã đúng màu; ba góc còn lại cần xoay cùng một chiều (hình 'con cá')."
+    "hint": "Đúng một góc đã đúng màu; ba góc còn lại cần xoay cùng một chiều (hình 'con cá').",
+    "group": ""
    },
    {
     "name": "Antisune",
     "alg": "R U2 R' U' R U' R'",
-    "hint": "Đúng một góc đã đúng màu; ba góc còn lại xoay theo chiều ngược với Sune."
+    "hint": "Đúng một góc đã đúng màu; ba góc còn lại xoay theo chiều ngược với Sune.",
+    "group": ""
    },
    {
     "name": "H",
     "alg": "R U R' U R U' R' U R U2 R'",
-    "hint": "Không góc nào đúng màu; hai cặp 'đèn pha' nằm ở hai mặt đối diện."
+    "hint": "Không góc nào đúng màu; hai cặp 'đèn pha' nằm ở hai mặt đối diện.",
+    "group": ""
    },
    {
     "name": "Pi",
     "alg": "R U2 R2 U' R2 U' R2 U2 R",
-    "hint": "Không góc nào đúng màu; chỉ có một cặp đèn pha."
+    "hint": "Không góc nào đúng màu; chỉ có một cặp đèn pha.",
+    "group": ""
    },
    {
     "name": "Headlights",
     "alg": "R2 D R' U2 R D' R' U2 R'",
-    "hint": "Hai góc kề nhau đúng màu; hai góc kia tạo thành một cặp đèn pha."
+    "hint": "Hai góc kề nhau đúng màu; hai góc kia tạo thành một cặp đèn pha.",
+    "group": ""
    },
    {
     "name": "T",
     "alg": "r U R' U' r' F R F'",
-    "hint": "Hai góc kề nhau đúng màu; hai góc kia nhìn ra hai mặt đối diện (hình chữ T)."
+    "hint": "Hai góc kề nhau đúng màu; hai góc kia nhìn ra hai mặt đối diện (hình chữ T).",
+    "group": ""
    },
    {
     "name": "Bowtie",
     "alg": "F' r U R' U' r' F R",
-    "hint": "Hai góc chéo nhau đúng màu (hình chiếc nơ)."
+    "hint": "Hai góc chéo nhau đúng màu (hình chiếc nơ).",
+    "group": ""
+   }
+  ],
+  "OLL": [
+   {
+    "name": "OLL 1",
+    "alg": "R U2 R2 F R F' U2 R' F R F'",
+    "hint": "Nhóm Chấm: 0 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 2",
+    "alg": "r U r' U2 r U2 R' U2 R U' r'",
+    "hint": "Nhóm Chấm: 0 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 3",
+    "alg": "r' R2 U R' U r U2 r' U M'",
+    "hint": "Nhóm Chấm: 0 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 4",
+    "alg": "M U' r U2 r' U' R U' R' M'",
+    "hint": "Nhóm Chấm: 0 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 5",
+    "alg": "l' U2 L U L' U l",
+    "hint": "Nhóm Hình vuông: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Hình vuông"
+   },
+   {
+    "name": "OLL 6",
+    "alg": "r U2 R' U' R U' r'",
+    "hint": "Nhóm Hình vuông: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Hình vuông"
+   },
+   {
+    "name": "OLL 7",
+    "alg": "r U R' U R U2 r'",
+    "hint": "Nhóm Tia chớp nhỏ: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp nhỏ"
+   },
+   {
+    "name": "OLL 8",
+    "alg": "l' U' L U' L' U2 l",
+    "hint": "Nhóm Tia chớp nhỏ: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp nhỏ"
+   },
+   {
+    "name": "OLL 9",
+    "alg": "R U R' U' R' F R2 U R' U' F'",
+    "hint": "Nhóm Con cá: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Con cá"
+   },
+   {
+    "name": "OLL 10",
+    "alg": "R U R' U R' F R F' R U2 R'",
+    "hint": "Nhóm Con cá: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Con cá"
+   },
+   {
+    "name": "OLL 11",
+    "alg": "r U R' U R' F R F' R U2 r'",
+    "hint": "Nhóm Tia chớp nhỏ: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp nhỏ"
+   },
+   {
+    "name": "OLL 12",
+    "alg": "M' R' U' R U' R' U2 R U' R r'",
+    "hint": "Nhóm Tia chớp nhỏ: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp nhỏ"
+   },
+   {
+    "name": "OLL 13",
+    "alg": "F U R U' R2 F' R U R U' R'",
+    "hint": "Nhóm Nước mã: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Nước mã"
+   },
+   {
+    "name": "OLL 14",
+    "alg": "R' F R U R' F' R F U' F'",
+    "hint": "Nhóm Nước mã: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Nước mã"
+   },
+   {
+    "name": "OLL 15",
+    "alg": "l' U' l L' U' L U l' U l",
+    "hint": "Nhóm Nước mã: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Nước mã"
+   },
+   {
+    "name": "OLL 16",
+    "alg": "r U r' R U R' U' r U' r'",
+    "hint": "Nhóm Nước mã: 2 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Nước mã"
+   },
+   {
+    "name": "OLL 17",
+    "alg": "F R' F' R2 r' U R U' R' U' M'",
+    "hint": "Nhóm Chấm: 0 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 18",
+    "alg": "r U R' U R U2 r2 U' R U' R' U2 r",
+    "hint": "Nhóm Chấm: 0 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 19",
+    "alg": "r' R U R U R' U' M' R' F R F'",
+    "hint": "Nhóm Chấm: 0 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 20",
+    "alg": "r U R' U' M2 U R U' R' U' M'",
+    "hint": "Nhóm Chấm: 0 cạnh và 4 góc đã vàng ở mặt trên.",
+    "group": "Chấm"
+   },
+   {
+    "name": "OLL 21",
+    "alg": "R U2 R' U' R U R' U' R U' R'",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 22",
+    "alg": "R U2 R2 U' R2 U' R2 U2 R",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 23",
+    "alg": "R2 D' R U2 R' D R U2 R",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 24",
+    "alg": "r U R' U' r' F R F'",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 25",
+    "alg": "F' r U R' U' r' F R",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 26",
+    "alg": "R U2 R' U' R U' R'",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 27",
+    "alg": "R U R' U R U2 R'",
+    "hint": "Nhóm Thập tự (OCLL): 4 cạnh và 1 góc đã vàng ở mặt trên.",
+    "group": "Thập tự (OCLL)"
+   },
+   {
+    "name": "OLL 28",
+    "alg": "r U R' U' r' R U R U' R'",
+    "hint": "Nhóm Góc đã đúng: 2 cạnh và 4 góc đã vàng ở mặt trên.",
+    "group": "Góc đã đúng"
+   },
+   {
+    "name": "OLL 29",
+    "alg": "R U R' U' R U' R' F' U' F R U R'",
+    "hint": "Nhóm Hình lệch: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Hình lệch"
+   },
+   {
+    "name": "OLL 30",
+    "alg": "F R' F R2 U' R' U' R U R' F2",
+    "hint": "Nhóm Hình lệch: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Hình lệch"
+   },
+   {
+    "name": "OLL 31",
+    "alg": "R' U' F U R U' R' F' R",
+    "hint": "Nhóm Chữ P: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ P"
+   },
+   {
+    "name": "OLL 32",
+    "alg": "L U F' U' L' U L F L'",
+    "hint": "Nhóm Chữ P: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ P"
+   },
+   {
+    "name": "OLL 33",
+    "alg": "R U R' U' R' F R F'",
+    "hint": "Nhóm Chữ T: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ T"
+   },
+   {
+    "name": "OLL 34",
+    "alg": "R U R2 U' R' F R U R U' F'",
+    "hint": "Nhóm Chữ C: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ C"
+   },
+   {
+    "name": "OLL 35",
+    "alg": "R U2 R2 F R F' R U2 R'",
+    "hint": "Nhóm Con cá: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Con cá"
+   },
+   {
+    "name": "OLL 36",
+    "alg": "L' U' L U' L' U L U L F' L' F",
+    "hint": "Nhóm Chữ W: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ W"
+   },
+   {
+    "name": "OLL 37",
+    "alg": "F R' F' R U R U' R'",
+    "hint": "Nhóm Con cá: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Con cá"
+   },
+   {
+    "name": "OLL 38",
+    "alg": "R U R' U R U' R' U' R' F R F'",
+    "hint": "Nhóm Chữ W: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ W"
+   },
+   {
+    "name": "OLL 39",
+    "alg": "L F' L' U' L U F U' L'",
+    "hint": "Nhóm Tia chớp lớn: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp lớn"
+   },
+   {
+    "name": "OLL 40",
+    "alg": "R' F R U R' U' F' U R",
+    "hint": "Nhóm Tia chớp lớn: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Tia chớp lớn"
+   },
+   {
+    "name": "OLL 41",
+    "alg": "R U R' U R U2 R' F R U R' U' F'",
+    "hint": "Nhóm Hình lệch: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Hình lệch"
+   },
+   {
+    "name": "OLL 42",
+    "alg": "R' U' R U' R' U2 R F R U R' U' F'",
+    "hint": "Nhóm Hình lệch: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Hình lệch"
+   },
+   {
+    "name": "OLL 43",
+    "alg": "F' U' L' U L F",
+    "hint": "Nhóm Chữ P: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ P"
+   },
+   {
+    "name": "OLL 44",
+    "alg": "F U R U' R' F'",
+    "hint": "Nhóm Chữ P: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ P"
+   },
+   {
+    "name": "OLL 45",
+    "alg": "F R U R' U' F'",
+    "hint": "Nhóm Chữ T: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ T"
+   },
+   {
+    "name": "OLL 46",
+    "alg": "R' U' R' F R F' U R",
+    "hint": "Nhóm Chữ C: 2 cạnh và 2 góc đã vàng ở mặt trên.",
+    "group": "Chữ C"
+   },
+   {
+    "name": "OLL 47",
+    "alg": "R' U' R' F R F' R' F R F' U R",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 48",
+    "alg": "F R U R' U' R U R' U' F'",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 49",
+    "alg": "r U' r2 U r2 U r2 U' r",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 50",
+    "alg": "r' U r2 U' r2 U' r2 U r'",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 51",
+    "alg": "F U R U' R' U R U' R' F'",
+    "hint": "Nhóm Chữ I: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ I"
+   },
+   {
+    "name": "OLL 52",
+    "alg": "R U R' U R U' B U' B' R'",
+    "hint": "Nhóm Chữ I: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ I"
+   },
+   {
+    "name": "OLL 53",
+    "alg": "l' U2 L U L' U' L U L' U l",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 54",
+    "alg": "r U2 R' U' R U R' U' R U' r'",
+    "hint": "Nhóm Chữ L nhỏ: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ L nhỏ"
+   },
+   {
+    "name": "OLL 55",
+    "alg": "R' F R U R U' R2 F' R2 U' R' U R U R'",
+    "hint": "Nhóm Chữ I: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ I"
+   },
+   {
+    "name": "OLL 56",
+    "alg": "r' U' r U' R' U R U' R' U R r' U r",
+    "hint": "Nhóm Chữ I: 2 cạnh và 0 góc đã vàng ở mặt trên.",
+    "group": "Chữ I"
+   },
+   {
+    "name": "OLL 57",
+    "alg": "R U R' U' M' U R U' r'",
+    "hint": "Nhóm Góc đã đúng: 2 cạnh và 4 góc đã vàng ở mặt trên.",
+    "group": "Góc đã đúng"
    }
   ],
   "PLL": [
    {
     "name": "Aa",
     "alg": "x R' U R' D2 R U' R' D2 R2 x'",
-    "hint": "Ba góc xoay vòng, cạnh đã đúng (có một cặp đèn pha)."
+    "hint": "Ba góc xoay vòng, cạnh đã đúng (có một cặp đèn pha).",
+    "group": ""
    },
    {
     "name": "Ab",
     "alg": "x R2 D2 R U R' D2 R U' R x'",
-    "hint": "Ba góc xoay vòng theo chiều ngược Aa, cạnh đã đúng."
+    "hint": "Ba góc xoay vòng theo chiều ngược Aa, cạnh đã đúng.",
+    "group": ""
    },
    {
     "name": "E",
     "alg": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
-    "hint": "Hai cặp góc đổi chỗ, cạnh đã đúng: không có đèn pha nào."
+    "hint": "Hai cặp góc đổi chỗ, cạnh đã đúng: không có đèn pha nào.",
+    "group": ""
    },
    {
     "name": "F",
     "alg": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
-    "hint": "Đổi hai góc kề nhau và hai cạnh đối diện; một mặt có thanh 1×3 liền."
+    "hint": "Đổi hai góc kề nhau và hai cạnh đối diện; một mặt có thanh 1×3 liền.",
+    "group": ""
    },
    {
     "name": "Ga",
     "alg": "R2 U R' U R' U' R U' R2 U' D R' U R D'",
-    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G)."
+    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G).",
+    "group": ""
    },
    {
     "name": "Gb",
     "alg": "R' U' R U D' R2 U R' U R U' R U' R2 D",
-    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G)."
+    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G).",
+    "group": ""
    },
    {
     "name": "Gc",
     "alg": "R2 U' R U' R U R' U R2 U D' R U' R' D",
-    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G)."
+    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G).",
+    "group": ""
    },
    {
     "name": "Gd",
     "alg": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
-    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G)."
+    "hint": "Ba góc và ba cạnh cùng xoay vòng (họ G).",
+    "group": ""
    },
    {
     "name": "H",
     "alg": "M2 U M2 U2 M2 U M2",
-    "hint": "Góc đã đúng; hai cặp cạnh đối diện đổi chỗ."
+    "hint": "Góc đã đúng; hai cặp cạnh đối diện đổi chỗ.",
+    "group": ""
    },
    {
     "name": "Ja",
     "alg": "R' U L' U2 R U' R' U2 R L",
-    "hint": "Đổi hai góc kề và hai cạnh kề; có một khối 1×3 liền màu."
+    "hint": "Đổi hai góc kề và hai cạnh kề; có một khối 1×3 liền màu.",
+    "group": ""
    },
    {
     "name": "Jb",
     "alg": "R U R' F' R U R' U' R' F R2 U' R'",
-    "hint": "Đổi hai góc kề và hai cạnh kề; có một khối 1×3 liền màu."
+    "hint": "Đổi hai góc kề và hai cạnh kề; có một khối 1×3 liền màu.",
+    "group": ""
    },
    {
     "name": "Na",
     "alg": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
-    "hint": "Đổi hai góc chéo và hai cạnh đối diện (họ N)."
+    "hint": "Đổi hai góc chéo và hai cạnh đối diện (họ N).",
+    "group": ""
    },
    {
     "name": "Nb",
     "alg": "R' U R U' R' F' U' F R U R' F R' F' R U' R",
-    "hint": "Đổi hai góc chéo và hai cạnh đối diện (họ N, chiều ngược)."
+    "hint": "Đổi hai góc chéo và hai cạnh đối diện (họ N, chiều ngược).",
+    "group": ""
    },
    {
     "name": "Ra",
     "alg": "R U' R' U' R U R D R' U' R D' R' U2 R'",
-    "hint": "Đổi hai góc kề và hai cạnh kề; có đèn pha (họ R)."
+    "hint": "Đổi hai góc kề và hai cạnh kề; có đèn pha (họ R).",
+    "group": ""
    },
    {
     "name": "Rb",
     "alg": "R2 F R U R U' R' F' R U2 R' U2 R",
-    "hint": "Đổi hai góc kề và hai cạnh kề; có đèn pha (họ R, chiều ngược)."
+    "hint": "Đổi hai góc kề và hai cạnh kề; có đèn pha (họ R, chiều ngược).",
+    "group": ""
    },
    {
     "name": "T",
     "alg": "R U R' U' R' F R2 U' R' U' R U R' F'",
-    "hint": "Đổi hai góc kề và hai cạnh đối diện; đèn pha hai bên tạo chữ T."
+    "hint": "Đổi hai góc kề và hai cạnh đối diện; đèn pha hai bên tạo chữ T.",
+    "group": ""
    },
    {
     "name": "Ua",
     "alg": "R U' R U R U R U' R' U' R2",
-    "hint": "Góc đã đúng; ba cạnh xoay vòng (một mặt đã hoàn chỉnh, cầm ở sau)."
+    "hint": "Góc đã đúng; ba cạnh xoay vòng (một mặt đã hoàn chỉnh, cầm ở sau).",
+    "group": ""
    },
    {
     "name": "Ub",
     "alg": "R2 U R U R' U' R' U' R' U R'",
-    "hint": "Góc đã đúng; ba cạnh xoay vòng theo chiều ngược Ua."
+    "hint": "Góc đã đúng; ba cạnh xoay vòng theo chiều ngược Ua.",
+    "group": ""
    },
    {
     "name": "V",
     "alg": "R' U R' U' y R' F' R2 U' R' U R' F R F",
-    "hint": "Đổi hai góc chéo và hai cạnh kề; có khối 2×2 liền màu."
+    "hint": "Đổi hai góc chéo và hai cạnh kề; có khối 2×2 liền màu.",
+    "group": ""
    },
    {
     "name": "Y",
     "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
-    "hint": "Đổi hai góc chéo và hai cạnh kề."
+    "hint": "Đổi hai góc chéo và hai cạnh kề.",
+    "group": ""
    },
    {
     "name": "Z",
     "alg": "M' U M2 U M2 U M' U2 M2",
-    "hint": "Góc đã đúng; hai cặp cạnh kề đổi chỗ."
+    "hint": "Góc đã đúng; hai cặp cạnh kề đổi chỗ.",
+    "group": ""
    }
   ],
   "PLL_CORNERS": [
    {
     "name": "T",
     "alg": "R U R' U' R' F R2 U' R' U' R U R' F'",
-    "hint": "Đèn pha trên một mặt: hai góc kề nhau cần đổi chỗ (cầm đèn pha ở bên trái)."
+    "hint": "Đèn pha trên một mặt: hai góc kề nhau cần đổi chỗ (cầm đèn pha ở bên trái).",
+    "group": ""
    },
    {
     "name": "Y",
     "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
-    "hint": "Không có đèn pha: hai góc chéo nhau cần đổi chỗ."
+    "hint": "Không có đèn pha: hai góc chéo nhau cần đổi chỗ.",
+    "group": ""
    }
   ],
   "PLL_EDGES": [
    {
     "name": "Ua",
     "alg": "R U' R U R U R U' R' U' R2",
-    "hint": "Góc đã đúng; ba cạnh xoay vòng (một mặt đã hoàn chỉnh, cầm ở sau)."
+    "hint": "Góc đã đúng; ba cạnh xoay vòng (một mặt đã hoàn chỉnh, cầm ở sau).",
+    "group": ""
    },
    {
     "name": "Ub",
     "alg": "R2 U R U R' U' R' U' R' U R'",
-    "hint": "Góc đã đúng; ba cạnh xoay vòng theo chiều ngược Ua."
+    "hint": "Góc đã đúng; ba cạnh xoay vòng theo chiều ngược Ua.",
+    "group": ""
    },
    {
     "name": "H",
     "alg": "M2 U M2 U2 M2 U M2",
-    "hint": "Góc đã đúng; hai cặp cạnh đối diện đổi chỗ."
+    "hint": "Góc đã đúng; hai cặp cạnh đối diện đổi chỗ.",
+    "group": ""
    },
    {
     "name": "Z",
     "alg": "M' U M2 U M2 U M' U2 M2",
-    "hint": "Góc đã đúng; hai cặp cạnh kề đổi chỗ."
+    "hint": "Góc đã đúng; hai cặp cạnh kề đổi chỗ.",
+    "group": ""
    }
   ]
  },
  "algorithmSets": [
   [
-   "OLL — cạnh",
-   "OLL_EDGES"
+   "C",
+   "Cross",
+   "CROSS",
+   "net"
   ],
   [
-   "OLL — góc",
-   "OLL_CORNERS"
+   "F",
+   "F2L",
+   "F2L",
+   "pair"
   ],
   [
+   "O",
+   "2 bước: cạnh",
+   "OLL_EDGES",
+   "top"
+  ],
+  [
+   "O",
+   "2 bước: góc",
+   "OLL_CORNERS",
+   "top"
+  ],
+  [
+   "O",
+   "OLL đủ 57",
+   "OLL",
+   "top"
+  ],
+  [
+   "P",
+   "2 bước: góc",
+   "PLL_CORNERS",
+   "top"
+  ],
+  [
+   "P",
+   "2 bước: cạnh",
+   "PLL_EDGES",
+   "top"
+  ],
+  [
+   "P",
+   "PLL đủ 21",
    "PLL",
-   "PLL"
+   "top"
   ]
  ]
 };

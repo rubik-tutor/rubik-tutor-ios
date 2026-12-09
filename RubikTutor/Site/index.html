@@ -6,7 +6,7 @@
 <title>Gia sư Rubik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="static/app.css?v=d4bac98881">
+<link rel="stylesheet" href="static/app.css?v=4ec76bb208">
 </head>
 <body>
 <header class="top">
@@ -134,7 +134,9 @@
     </div>
 
     <div class="tab" data-pane="algs" id="tab-algs" hidden>
-      <div class="segmented" id="algSets"></div>
+      <div class="segmented stages" id="algStages" role="group" aria-label="Giai đoạn CFOP"></div>
+      <p class="lead" id="algLead"></p>
+      <div class="segmented" id="algSets" role="group" aria-label="Bộ công thức"></div>
       <div class="cards" id="algCards"></div>
     </div>
 
@@ -146,12 +148,13 @@
     </div>
     </div>
 
-    <!-- Every other puzzle: the same four tabs as the 3x3 -->
+    <!-- Every other puzzle: the same tabs as the 3x3 -->
     <div id="panelTwisty" hidden>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="solve" aria-selected="true">Giải</button>
       <button role="tab" data-tab="hint">Gợi&nbsp;ý</button>
       <button role="tab" data-tab="edit">Nhập khối</button>
+      <button role="tab" data-tab="algs">Công thức</button>
       <button role="tab" data-tab="learn">Bài học</button>
     </nav>
 
@@ -191,6 +194,13 @@
       <div id="twistyEditOut" class="out"></div>
     </div>
 
+    <div class="tab" data-pane="algs" hidden>
+      <div class="segmented stages" id="twistyAlgStages" role="group" aria-label="Bước giải"></div>
+      <p class="lead" id="twistyAlgLead"></p>
+      <div class="segmented" id="twistyAlgSets" role="group" aria-label="Bộ công thức"></div>
+      <div class="cards" id="twistyAlgCards"></div>
+    </div>
+
     <div class="tab lesson" data-pane="learn" hidden>
       <h2 id="twistyName"></h2>
       <p class="lead" id="twistyIntro"></p>
@@ -205,16 +215,17 @@
   </section>
 </main>
 
-<script src="static/cube_model.js?v=d4bac98881"></script>
-<script src="static/renderer3d.js?v=d4bac98881"></script>
-<script src="static/twisty.js?v=d4bac98881"></script>
-<script src="static/puzzles.js?v=d4bac98881"></script>
-<script src="static/twisty_renderer.js?v=d4bac98881"></script>
-<script src="static/twisty_solver.js?v=d4bac98881"></script>
-<script src="static/app_logic.js?v=d4bac98881"></script>
-<script src="static/fingertricks.js?v=d4bac98881"></script>
-<script src="static/hand_figure.js?v=d4bac98881"></script>
-<script src="static/camera_scan.js?v=d4bac98881"></script>
-<script src="static/app.js?v=d4bac98881"></script>
+<script src="static/cube_model.js?v=4ec76bb208"></script>
+<script src="static/renderer3d.js?v=4ec76bb208"></script>
+<script src="static/twisty.js?v=4ec76bb208"></script>
+<script src="static/puzzles.js?v=4ec76bb208"></script>
+<script src="static/twisty_renderer.js?v=4ec76bb208"></script>
+<script src="static/twisty_solver.js?v=4ec76bb208"></script>
+<script src="static/twisty_algs.js?v=4ec76bb208"></script>
+<script src="static/app_logic.js?v=4ec76bb208"></script>
+<script src="static/fingertricks.js?v=4ec76bb208"></script>
+<script src="static/hand_figure.js?v=4ec76bb208"></script>
+<script src="static/camera_scan.js?v=4ec76bb208"></script>
+<script src="static/app.js?v=4ec76bb208"></script>
 </body>
 </html>
