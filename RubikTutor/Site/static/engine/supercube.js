@@ -34,11 +34,11 @@
  * JavaScript only (no Python twin): the Mirror cube lives in the web app. The search
  * itself is twophase.js's, with these extra coordinates.
  */
-import * as coords from "./coords.js?v=1d961be92e";
-import { FACE_TURNS } from "./cube.js?v=1d961be92e";
-import { asCubie } from "./cubie.js?v=1d961be92e";
-import { now } from "./search.js?v=1d961be92e";
-import { bfsDistances, cached, moveTable, phase2Tables, pruningTable, SLICE_SOLVED_COMB } from "./tables.js?v=1d961be92e";
+import * as coords from "./coords.js?v=dd67044808";
+import { FACE_TURNS } from "./cube.js?v=dd67044808";
+import { asCubie } from "./cubie.js?v=dd67044808";
+import { now } from "./search.js?v=dd67044808";
+import { bfsDistances, cached, moveTable, phase2Tables, pruningTable, SLICE_SOLVED_COMB } from "./tables.js?v=dd67044808";
 
 const FACE = Array.from({ length: 18 }, (_, m) => Math.floor(m / 3));   // U R F D L B
 const QUARTERS = Array.from({ length: 18 }, (_, m) => (m % 3) + 1);     // U, U2, U' = 1, 2, 3

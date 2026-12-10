@@ -11,11 +11,11 @@
  * see the state: a PLL case looks "almost solved" to them (no twist, no flip, middle
  * edges home), so proving a 14-move E-perm optimal would take ~50 s here.
  */
-import { FACE_TURNS } from "./cube.js?v=1d961be92e";
-import { asCubie, CubieCube } from "./cubie.js?v=1d961be92e";
-import { crossSolved, f2lSolved, ollSolved, ROTATION_TO_BOTTOM, slotSolved, SLOTS, solveCfop, solvedUpToAuf } from "./cfop.js?v=1d961be92e";
-import { now } from "./search.js?v=1d961be92e";
-import { optimalSearch, prepareTables, solve } from "./twophase.js?v=1d961be92e";
+import { FACE_TURNS } from "./cube.js?v=dd67044808";
+import { asCubie, CubieCube } from "./cubie.js?v=dd67044808";
+import { crossSolved, f2lSolved, ollSolved, ROTATION_TO_BOTTOM, slotSolved, SLOTS, solveCfop, solvedUpToAuf } from "./cfop.js?v=dd67044808";
+import { now } from "./search.js?v=dd67044808";
+import { optimalSearch, prepareTables, solve } from "./twophase.js?v=dd67044808";
 
 /*
  * Same strategy as Python, different budgets: JavaScript searches ~30x faster, so a
